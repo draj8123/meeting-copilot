@@ -137,7 +137,7 @@ Exposes a WebSocket endpoint (`/meetings/{meeting_id}/stream`) for streaming aud
 
 ## Demo
 
-<video src="docs/assets/demo.mp4" controls width="100%"></video>
+<video src="https://github.com/user-attachments/assets/e014fade-bc4a-4057-956d-2974c1258327" controls width="100%"></video>
 
 *Live terminal dashboard — transcript, running summary, discovery questions, risks, recommendations, and action items updating in real time during a call.*
 
