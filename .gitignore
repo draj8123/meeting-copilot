@@ -19,3 +19,17 @@ meetings/
 
 # Logs
 *.log
+
+# Local data / vector DB persistence
+data/
+
+# Audio artifacts
+*.wav
+*.mp3
+*.m4a
+
+# Caches
+.pytest_cache/
+*.db
+*.sqlite3
+

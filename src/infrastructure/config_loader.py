@@ -1,6 +1,6 @@
 import os
 import yaml
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 from src.domain.entities.persona import Persona
 
 class ConfigLoader:

@@ -1,4 +1,4 @@
-from typing import List, Dict, Any, Optional
+from typing import List, Optional
 import httpx
 from src.application.interfaces.llm_gateway import ILLMGateway
 from src.infrastructure.logger import get_logger

@@ -1,5 +1,5 @@
 import asyncio
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect, Query, Depends
+from fastapi import APIRouter, WebSocket, WebSocketDisconnect, Depends
 from src.presentation.dependencies import get_container, AppContainer
 from src.infrastructure.logger import get_logger
 

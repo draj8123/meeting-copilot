@@ -1,6 +1,4 @@
-import io
 import numpy as np
-from typing import Optional
 from faster_whisper import WhisperModel
 from src.application.interfaces.transcriber import ITranscriber
 from src.infrastructure.logger import get_logger

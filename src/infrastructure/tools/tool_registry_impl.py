@@ -28,7 +28,7 @@ class ToolRegistry(IToolRegistry):
             logger.info(f"Executing tool '{name}' with arguments: {arguments}")
             result = await tool.execute(arguments)
             return result
-        except KeyError as ke:
+        except KeyError:
             logger.error(f"Execution failed. Tool not found: {name}")
             return f"Error: Tool '{name}' not found."
         except Exception as e:

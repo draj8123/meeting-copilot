@@ -51,5 +51,5 @@ class GeminiDirectClient(ILLMGateway):
                 contents=text,
             )
             return response.embeddings[0].values
-        except Exception as e:
+        except Exception:
             return [0.0] * 768

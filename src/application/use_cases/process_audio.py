@@ -1,4 +1,3 @@
-import time
 from typing import Optional
 from src.application.interfaces.memory_store import IMemoryStore
 from src.application.interfaces.transcriber import ITranscriber
