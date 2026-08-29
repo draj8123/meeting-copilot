@@ -9,11 +9,9 @@
 
 ## Why I built this
 
-I kept seeing the same pattern in customer calls: the person leading the meeting is too busy listening and talking to also take notes, think three steps ahead, and remember every relevant detail from the last touchpoint. Most "AI notetaker" tools solve half of that — they summarize *after* the call ends, which is too late to change how the meeting itself goes.
+I built Meeting Copilot to explore how AI can assist users **during** live conversations instead of only summarizing meetings afterward. Most "AI notetaker" tools solve half the problem — they produce a summary *after* the call ends, which is too late to change how the meeting itself goes. The goal here was to combine real-time transcription, contextual memory, and LLM reasoning into a practical workflow that helps in the moment: a live, structured picture of the conversation that updates incrementally as it happens, plus real-time assistance when a direct question comes up.
 
-Meeting Copilot is built to close that gap. It transcribes speech locally (no audio ever leaves the machine), and every ~20 seconds pushes the running transcript through an LLM to produce a live, structured picture of the conversation — a summary, discovery questions, technical risks, recommendations, and action items — updated incrementally as the meeting progresses. It also detects when the other side asks a direct question and drafts a spoken-length answer in real time.
-
-Rather than call an LLM API directly, all model traffic is routed through **Kong AI Gateway**, so the model backend, auth, rate limiting, and observability are policy-driven infrastructure — not something buried in application code.
+Two implementation choices fell out of that goal directly. Transcription runs entirely on-device via `faster-whisper`, so no audio ever leaves the machine — necessary for a tool meant to sit in on real conversations. And rather than call an LLM API directly, all model traffic is routed through **Kong AI Gateway**, so the model backend, auth, rate limiting, and observability are policy-driven infrastructure instead of something buried in application code.
 
 ## Features
 
@@ -150,6 +148,13 @@ Exposes a WebSocket endpoint (`/meetings/{meeting_id}/stream`) for streaming aud
 | Copilot panel never updates | Check `--copilot-interval` hasn't been set too high, and confirm the Kong AI Gateway URL in `.env` is reachable |
 | RAG search returns nothing | RAG is disabled by default (`DISABLE_RAG=true`). Set it to `false` and configure a running ChromaDB instance to enable it |
 | Redis connection errors | Redis is optional — the memory store falls back to an in-process store when `REDIS_HOST` is unset |
+
+## Lessons Learned
+
+- **Latency matters more than raw transcription accuracy.** A slightly imperfect transcript delivered every 20 seconds is far more useful mid-conversation than a perfect one delivered too late to act on — this is why the copilot loop is interval-driven and fires as soon as new speech is available, rather than waiting for maximum transcript quality.
+- **Carrying forward prior state beats re-summarizing from scratch.** `CopilotEngine` sends its last structured output back to the model alongside only the *new* transcript delta each cycle, and asks it to update just the affected sections. Re-summarizing the entire call every time produced noisier, less stable output.
+- **Local-first processing removes a real adoption blocker.** Running Whisper on-device instead of shipping audio to a third-party API wasn't just a privacy nice-to-have — it was the difference between a tool people would actually run during a real conversation and one they wouldn't.
+- **Suggestions need to fail silently, not loudly.** When the model's response doesn't parse (malformed tags, or genuinely no question detected), the live assistance panel keeps showing the last valid answer instead of clearing — a blank or flickering panel mid-call is worse than a slightly stale one.
 
 ## Roadmap
 
