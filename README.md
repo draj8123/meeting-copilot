@@ -135,9 +135,11 @@ uvicorn src.main:app --host 0.0.0.0 --port 8080 --reload
 
 Exposes a WebSocket endpoint (`/meetings/{meeting_id}/stream`) for streaming audio in, and a REST API under `/meetings` for meeting lifecycle and retrieval. See the [Makefile](Makefile) for the full set of `make` targets (`build`, `up`, `down`, `logs`, `test`, `clean`).
 
-## Screenshots
+## Demo
 
-> _Add a screenshot or short screen recording of the live dashboard here — e.g. `docs/images/dashboard.png`_
+<video src="docs/assets/demo.mp4" controls width="100%"></video>
+
+*Live terminal dashboard — transcript, running summary, discovery questions, risks, recommendations, and action items updating in real time during a call.*
 
 ## Troubleshooting
 

@@ -28,6 +28,9 @@ data/
 *.mp3
 *.m4a
 
+# Raw screen recordings (converted copies live in docs/assets/)
+*.mov
+
 # Caches
 .pytest_cache/
 *.db
