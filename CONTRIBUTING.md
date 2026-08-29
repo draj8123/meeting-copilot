@@ -5,8 +5,8 @@ Thanks for considering a contribution to Meeting Copilot. This project is small 
 ## Getting set up
 
 ```bash
-git clone https://github.com/draj8123/zoom-copilot.git
-cd zoom-copilot
+git clone https://github.com/draj8123/meeting-copilot.git
+cd meeting-copilot
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt

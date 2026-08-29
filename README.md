@@ -96,8 +96,8 @@ See [docs/architecture.md](docs/architecture.md) for a component-by-component br
 ### Setup
 
 ```bash
-git clone https://github.com/draj8123/zoom-copilot.git
-cd zoom-copilot
+git clone https://github.com/draj8123/meeting-copilot.git
+cd meeting-copilot
 
 python3 -m venv .venv
 source .venv/bin/activate
