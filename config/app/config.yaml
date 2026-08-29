@@ -1,0 +1,24 @@
+server:
+  host: "0.0.0.0"
+  port: 8000
+  log_level: "info"
+
+kong:
+  gateway_url: "http://localhost:8000"
+  completions_path: "/v1/chat"
+  embeddings_path: "/v1/embeddings"
+  default_model: "gemini-flash"
+
+audio:
+  chunk_size_bytes: 4096
+  sample_rate: 16000
+  channels: 1
+  whisper_model_size: "base"
+  whisper_device: "cpu" # 'cpu', 'cuda' or 'mps' on Mac
+
+vector_db:
+  chroma_db_path: "./data/chroma"
+  embedding_model: "text-embedding-3-small"
+
+app:
+  default_persona: "csm"

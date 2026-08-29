@@ -1,0 +1,31 @@
+_format_version: "3.0"
+services:
+  - name: ai-service
+    url: http://localhost:8001 # Dummy URL since ai-proxy plugin overrides the upstream
+    routes:
+      - name: chat-route
+        paths:
+          - /v1/chat
+        plugins:
+          - name: ai-proxy
+            config:
+              route_type: llm/chat
+              model:
+                provider: gemini
+                name: gemini-1.5-flash
+                options:
+                  gemini:
+                    api_key: ${GEMINI_API_KEY}
+      - name: embedding-route
+        paths:
+          - /v1/embeddings
+        plugins:
+          - name: ai-proxy
+            config:
+              route_type: llm/embeddings
+              model:
+                provider: gemini
+                name: text-embedding-004
+                options:
+                  gemini:
+                    api_key: ${GEMINI_API_KEY}
