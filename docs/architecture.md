@@ -58,6 +58,8 @@ Rather than call a model provider's SDK directly, every prompt goes through `src
 - Auth, rate limiting, retries, and request/response logging are gateway policy, not scattered `try/except` blocks
 - A direct-to-Gemini client (`gemini_direct_client.py`) exists as a fallback/dev path behind the same `ILLMGateway` interface, for local testing without a gateway in front
 
+Kong AI Gateway is the current default, not a hard dependency — every LLM call goes through the `ILLMGateway` interface, so swapping in another AI gateway (LiteLLM, Portkey, etc.) means adding a new adapter, not rewriting application code. Broader multi-gateway support beyond the existing Kong/direct-Gemini adapters is a work in progress (see the README's Roadmap).
+
 ### 7. Response generation and parsing
 
 The system and live-assistance prompts (defined in `copilot_engine.py`) instruct the model to respond with explicit tagged sections (`[SUMMARY]...[/SUMMARY]`, `[QUESTION]...[/QUESTION]`, etc.). `CopilotEngine._parse_sections()` and `_parse_assistance_response()` extract each section with regex. A response that fails to parse (malformed tags, or `NONE` for live assistance) leaves the previous state untouched rather than clearing the dashboard — the UI degrades gracefully instead of flickering empty.

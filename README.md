@@ -11,7 +11,7 @@
 
 I built Meeting Copilot to explore how AI can assist users **during** live conversations instead of only summarizing meetings afterward. Most "AI notetaker" tools solve half the problem — they produce a summary *after* the call ends, which is too late to change how the meeting itself goes. The goal here was to combine real-time transcription, contextual memory, and LLM reasoning into a practical workflow that helps in the moment: a live, structured picture of the conversation that updates incrementally as it happens, plus real-time assistance when a direct question comes up.
 
-Two implementation choices fell out of that goal directly. Transcription runs entirely on-device via `faster-whisper`, so no audio ever leaves the machine — necessary for a tool meant to sit in on real conversations. And rather than call an LLM API directly, all model traffic is routed through **Kong AI Gateway**, so the model backend, auth, rate limiting, and observability are policy-driven infrastructure instead of something buried in application code.
+Two implementation choices fell out of that goal directly. Transcription runs entirely on-device via `faster-whisper`, so no audio ever leaves the machine — necessary for a tool meant to sit in on real conversations. And rather than call an LLM API directly, all model traffic is routed through an AI gateway sitting behind an `ILLMGateway` interface, so the model backend, auth, rate limiting, and observability are policy-driven infrastructure instead of something buried in application code. **Kong AI Gateway is the current default** — the abstraction is intentionally provider-agnostic, and adding support for other AI gateways (LiteLLM, Portkey, etc.) is a work in progress rather than a hard dependency.
 
 ## Features
 
@@ -75,7 +75,7 @@ See [docs/architecture.md](docs/architecture.md) for a component-by-component br
 |---|---|
 | Speech-to-text | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (local, CPU/CUDA) |
 | Backend API | [FastAPI](https://fastapi.tiangolo.com/) + Uvicorn |
-| AI Gateway | [Kong AI Gateway](https://konghq.com/products/kong-ai-gateway) / Konnect |
+| AI Gateway | [Kong AI Gateway](https://konghq.com/products/kong-ai-gateway) / Konnect (current default — pluggable, see [Roadmap](#roadmap)) |
 | Vector store (optional RAG) | [ChromaDB](https://www.trychroma.com/) |
 | Session state | Redis (with in-memory fallback) |
 | Terminal UI | [Rich](https://github.com/Textualize/rich) |
@@ -158,6 +158,7 @@ Exposes a WebSocket endpoint (`/meetings/{meeting_id}/stream`) for streaming aud
 
 ## Roadmap
 
+- [ ] **Gateway-agnostic LLM routing** — Kong AI Gateway is the current default behind the `ILLMGateway` interface; adding first-class support for other AI gateways (LiteLLM, Portkey, etc.) is in progress, so the project isn't tied to a single vendor
 - [ ] Desktop client (Tauri/Electron) consuming the WebSocket API
 - [ ] Speaker diarization (attribute transcript lines to specific participants)
 - [ ] Wire the stubbed Jira/Salesforce/Slack/Confluence tools to real APIs
